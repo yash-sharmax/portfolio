@@ -27,6 +27,18 @@ const nextConfig = {
         destination: "/apps/mathmitra",
         permanent: true,
       },
+      {
+        // Staff Manager (ex Work Ledger) moved from /workledger to
+        // /staffmanager — old links land on the new path.
+        source: "/workledger",
+        destination: "/staffmanager",
+        permanent: true,
+      },
+      {
+        source: "/workledger/:path*",
+        destination: "/staffmanager/:path*",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
@@ -68,6 +80,20 @@ const nextConfig = {
         {
           source: "/lifegame/:path*",
           destination: "https://lifegame-psi.vercel.app/lifegame/:path*",
+        },
+        {
+          // Staff Manager (ex Work Ledger) — a standalone Flutter web
+          // app that lives in the workledger project (not in this
+          // portfolio); only the routing passes through here. The app
+          // uses base-href /staffmanager/, so the rewrite must keep
+          // the /staffmanager prefix on the destination too.
+          source: "/staffmanager",
+          destination: "https://workledger-six.vercel.app/staffmanager",
+        },
+        {
+          source: "/staffmanager/:path*",
+          destination:
+            "https://workledger-six.vercel.app/staffmanager/:path*",
         },
       ],
       afterFiles: [],
