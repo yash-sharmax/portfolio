@@ -3,40 +3,90 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        // MathMitra moved to /MathMitra — old links land on the new home.
+        // Apps are now hosted on yslabs.xyz — redirect the apps hub and everything under it.
+        source: "/apps",
+        destination: "https://www.yslabs.xyz/apps",
+        permanent: true,
+      },
+      {
+        source: "/apps/:path*",
+        destination: "https://www.yslabs.xyz/apps/:path*",
+        permanent: true,
+      },
+      {
+        // Life Game moved to yslabs.xyz.
+        source: "/lifegame",
+        destination: "https://www.yslabs.xyz/lifegame",
+        permanent: true,
+      },
+      {
+        source: "/lifegame/:path*",
+        destination: "https://www.yslabs.xyz/lifegame/:path*",
+        permanent: true,
+      },
+      {
+        // MathMitra moved to yslabs.xyz. The negative lookahead keeps
+        // /MathMitra/api/* off the redirect (handled by the rewrite below).
+        source: "/MathMitra",
+        destination: "https://www.yslabs.xyz/MathMitra",
+        permanent: true,
+      },
+      {
+        source: "/MathMitra/:path((?!api/).*)",
+        destination: "https://www.yslabs.xyz/MathMitra/:path",
+        permanent: true,
+      },
+      {
+        // MathMitra's old download page moved to yslabs.xyz — old links land on the new page.
+        source: "/MathMitra-app",
+        destination: "https://www.yslabs.xyz/apps/mathmitra",
+        permanent: true,
+      },
+      {
+        source: "/MathMitra-app/:path*",
+        destination: "https://www.yslabs.xyz/apps/mathmitra",
+        permanent: true,
+      },
+      {
+        // Staff Manager moved to yslabs.xyz.
+        source: "/staffmanager",
+        destination: "https://www.yslabs.xyz/staffmanager",
+        permanent: true,
+      },
+      {
+        source: "/staffmanager/:path*",
+        destination: "https://www.yslabs.xyz/staffmanager/:path*",
+        permanent: true,
+      },
+      {
+        // Only /resume.html exists, so /resume redirects to it instead of 404ing.
+        source: "/resume",
+        destination: "/resume.html",
+        permanent: true,
+      },
+      {
+        // MathMitra moved to /MathMitra — old links land on the new home, directly on yslabs.xyz.
         source: "/math-formula-sheet-m1",
-        destination: "/MathMitra",
+        destination: "https://www.yslabs.xyz/MathMitra",
         permanent: true,
       },
       {
         // Old app sub-paths redirect too — except /api/*, which the
         // already-installed app versions still call (handled by rewrite).
         source: "/math-formula-sheet-m1/:path((?!api/).*)",
-        destination: "/MathMitra",
-        permanent: true,
-      },
-      {
-        // MathMitra's old download page moved to /apps/mathmitra —
-        // old links land on the new page.
-        source: "/MathMitra-app",
-        destination: "/apps/mathmitra",
-        permanent: true,
-      },
-      {
-        source: "/MathMitra-app/:path*",
-        destination: "/apps/mathmitra",
+        destination: "https://www.yslabs.xyz/MathMitra",
         permanent: true,
       },
       {
         // Staff Manager (ex Work Ledger) moved from /workledger to
-        // /staffmanager — old links land on the new path.
+        // /staffmanager — old links land on the new path, directly on yslabs.xyz.
         source: "/workledger",
-        destination: "/staffmanager",
+        destination: "https://www.yslabs.xyz/staffmanager",
         permanent: true,
       },
       {
         source: "/workledger/:path*",
-        destination: "/staffmanager/:path*",
+        destination: "https://www.yslabs.xyz/staffmanager/:path*",
         permanent: true,
       },
     ];
