@@ -113,30 +113,41 @@ const nextConfig = {
           destination:
             "https://maths-formula-flutter.vercel.app/MathMitra",
         },
-        // Lifegame is a Vite SPA — proxy everything under /lifegame,
-        // except the /lifegame/src/* dev assets (those are served from
-        // here, not proxied).
+        {
+          source: "/MathMitra/:path*",
+          destination:
+            "https://maths-formula-flutter.vercel.app/MathMitra/:path*",
+        },
+        // Life Game Habit Tracker — a standalone Next.js app that
+        // lives in the lifegame project (not in this portfolio);
+        // only the routing passes through here. The app uses
+        // basePath /lifegame, so the rewrite must keep the /lifegame
+        // prefix on the destination too.
         {
           source: "/lifegame",
-          destination: "https://lifegame-js.vercel.app/lifegame",
+          destination: "https://lifegame-psi.vercel.app/lifegame",
         },
         {
-          source: "/lifegame/:path((?!src/).*)",
-          destination: "https://lifegame-js.vercel.app/lifegame/:path",
+          source: "/lifegame/:path*",
+          destination: "https://lifegame-psi.vercel.app/lifegame/:path*",
         },
-        // Staff Manager is a Flutter web app — proxy everything under
-        // /staffmanager.
+        // Staff Manager (ex Work Ledger) — a standalone Flutter web
+        // app that lives in the workledger project (not in this
+        // portfolio); only the routing passes through here. The app
+        // uses base-href /staffmanager/, so the rewrite must keep
+        // the /staffmanager prefix on the destination too.
         {
           source: "/staffmanager",
-          destination:
-            "https://staff-manager-flutter.vercel.app/staffmanager",
+          destination: "https://workledger-six.vercel.app/staffmanager",
         },
         {
           source: "/staffmanager/:path*",
           destination:
-            "https://staff-manager-flutter.vercel.app/staffmanager/:path*",
+            "https://workledger-six.vercel.app/staffmanager/:path*",
         },
       ],
+      afterFiles: [],
+      fallback: [],
     };
   },
 };
