@@ -5,12 +5,12 @@ const nextConfig = {
       {
         // Apps are now hosted on yslabs.xyz — redirect the apps hub and everything under it.
         source: "/apps",
-        destination: "https://www.yslabs.xyz/apps",
+        destination: "https://www.yslabs.xyz/",
         permanent: true,
       },
       {
         source: "/apps/:path*",
-        destination: "https://www.yslabs.xyz/apps/:path*",
+        destination: "https://www.yslabs.xyz/",
         permanent: true,
       },
       {
@@ -39,12 +39,12 @@ const nextConfig = {
       {
         // MathMitra's old download page moved to yslabs.xyz — old links land on the new page.
         source: "/MathMitra-app",
-        destination: "https://www.yslabs.xyz/apps/mathmitra",
+        destination: "https://www.yslabs.xyz/MathMitra",
         permanent: true,
       },
       {
         source: "/MathMitra-app/:path*",
-        destination: "https://www.yslabs.xyz/apps/mathmitra",
+        destination: "https://www.yslabs.xyz/MathMitra",
         permanent: true,
       },
       {
