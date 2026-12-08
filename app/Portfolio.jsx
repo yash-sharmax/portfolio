@@ -13,6 +13,13 @@ const PROJECTS = [
     live: true,
   },
   {
+      title: "Staff Manager",
+    desc: "Staff attendance, salary and payment tracking - v3.0.0. Manage staff, mark attendance, calculate salaries and track payments in one place.",
+    tags: ["Flutter", "Attendance", "Salary & Payments"],
+    link: "https://www.yslabs.xyz/staffmanager/",
+    live: true,
+  },
+  {
     title: "School CMS — Bal Vinay Mandir",
     desc: "A complete website and content management system built for the Govt. School of Excellence Bal Vinay Mandir, Indore. The school manages its notices, gallery, staff and information itself through a secure admin panel — no developer needed for everyday updates.",
     tags: ["Next.js", "Supabase", "Cloudinary"],
